@@ -371,9 +371,19 @@
     .eyebrow { margin: 0 0 18px; color: rgba(255, 255, 255, 0.52); font-size: 12px; font-weight: 700; }
     .release-title { margin: 0; font-size: 42px; line-height: 1.2; font-weight: 900; }
     .release-copy { max-width: 690px; margin: 18px 0 30px; color: rgba(255, 255, 255, 0.66); font-size: 16px; line-height: 1.75; }
-    .pending-row { display: flex; align-items: center; gap: 14px; }
-    .pending-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12); }
-    .pending-row strong { font-size: 14px; }
+    .release-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .download-band .button { border-color: #fff; color: #000; background: #fff; }
+    .download-band .button:hover { border-color: var(--blue); color: #fff; background: var(--blue); }
+    .release-meta { color: rgba(255, 255, 255, 0.62); font-size: 13px; font-weight: 700; }
+    .release-hash {
+      display: block;
+      max-width: 690px;
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 11px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
     .requirements { display: grid; gap: 17px; margin: 0; }
     .requirements div { display: grid; grid-template-columns: 82px 1fr; gap: 16px; }
     .requirements dt { color: rgba(255, 255, 255, 0.45); font-size: 12px; }
@@ -832,7 +842,7 @@
           <h1 id="hero-title">MasterGo<span>2</span>Code</h1>
           <p class="hero-lead">一句话，让 MasterGo 设计稿<br />变成可运行的网页。</p>
           <div class="hero-actions">
-            <a class="button disabled" href="#download" aria-disabled="true">安装包整理中</a>
+            <a class="button" href="https://github.com/SXXian0504/MasterGo2Code/releases/download/v1.0.0/mastergo2code-skills-v1.0.0.zip">下载安装包 <span class="arrow" aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#tutorial">查看使用教程 <span class="arrow" aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -855,16 +865,20 @@
         <div class="section-head reveal">
           <div>
             <p class="kicker">01 · DOWNLOAD</p>
-            <h2 class="section-title" id="download-title">准备好电脑与应用，<br />安装包即将开放。</h2>
+            <h2 class="section-title" id="download-title">下载稳定版安装包，<br />开始生成。</h2>
           </div>
-          <p class="section-lead">安装包正在整理，云盘下载地址确认后会在这里开放。它负责安装 Connector Bridge 和三个 Codex 工作流 Skill，不包含 MasterGo 市场插件。</p>
+          <p class="section-lead">v1.0.0 已正式发布。安装包负责安装 Connector Bridge 和三个 Codex 工作流 Skill，不包含需要从 MasterGo 插件市场安装的 Connector 插件。</p>
         </div>
         <div class="download-grid reveal">
           <div class="release-main">
             <p class="eyebrow">MASTERGO2CODE RUNTIME</p>
-            <h3 class="release-title">稳定版安装包</h3>
+            <h3 class="release-title">稳定版 v1.0.0</h3>
             <p class="release-copy">下载、解压，然后在 Codex 中调用安装 Skill。依赖、Skill 和 Bridge 都由 Codex 自动完成安装与验证。</p>
-            <div class="pending-row"><span class="pending-dot" aria-hidden="true"></span><strong>下载地址整理中</strong></div>
+            <div class="release-actions">
+              <a class="button" href="https://github.com/SXXian0504/MasterGo2Code/releases/download/v1.0.0/mastergo2code-skills-v1.0.0.zip">下载 ZIP <span class="arrow" aria-hidden="true">↓</span></a>
+              <span class="release-meta">117 MB · GitHub Release</span>
+            </div>
+            <code class="release-hash">SHA-256 · 2082959d6c0586bfc776ea88af8d4ad95ad04a05a449370662b18df11e96ef6a</code>
           </div>
           <aside class="release-aside" aria-label="安装前提">
             <p class="eyebrow">安装前准备</p>
@@ -1125,7 +1139,7 @@
       </div>
       <div class="footer-bottom">
         <span>MasterGo2Code · MasterGo Plugin × Codex Skills</span>
-        <span>安装包与插件市场链接待补充</span>
+        <span>安装包 v1.0.0 已发布 · 插件市场链接待补充</span>
       </div>
     </div>
   </footer>
