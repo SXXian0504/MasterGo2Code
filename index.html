@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MasterGo2Code 安装与首次使用指引" />
+  <title>MasterGo2Code｜新手指引</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #fff;
+      --ink: #050505;
+      --blue: #1f6bff;
+      --violet: #7c3aed;
+      --muted: rgba(0, 0, 0, 0.58);
+      --line: rgba(0, 0, 0, 0.13);
+      --soft: rgba(0, 0, 0, 0.045);
+      --dot: rgba(0, 0, 0, 0.095);
+      --font: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --page: 1440px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    figure { margin: 0; }
+    ::selection { color: #fff; background: var(--blue); }
+
+    .dot-surface {
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--dot) 0.9px, transparent 1px);
+      background-size: 12px 12px;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+    }
+    .topbar-inner {
+      width: min(var(--page), calc(100% - 64px));
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: #000;
+    }
+    .brand-mark::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border: 3px solid #fff;
+      transform: rotate(45deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      position: relative;
+      padding: 24px 0 22px;
+      color: rgba(0, 0, 0, 0.58);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -1px;
+      height: 3px;
+      background: var(--blue);
+      transition: right 0.25s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.is-active { color: #000; }
+    .nav-links a.is-active::after { right: 0; }
+    .top-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .top-status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 4px rgba(31, 107, 255, 0.1);
+    }
+    .menu-button { display: none; }
+
+    main { overflow: hidden; }
+    .section {
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 68px;
+    }
+    .section-inner {
+      position: relative;
+      z-index: 2;
+      width: min(var(--page), calc(100% - 96px));
+      margin: 0 auto;
+      padding: 112px 0;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
+      gap: 70px;
+      align-items: end;
+      margin-bottom: 58px;
+    }
+    .kicker {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      padding-bottom: 12px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .kicker::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 62px;
+      height: 4px;
+      background: var(--blue);
+    }
+    h1, h2, h3, p { letter-spacing: 0; }
+    .section-title {
+      margin: 28px 0 0;
+      max-width: 900px;
+      font-size: 58px;
+      line-height: 1.08;
+      font-weight: 900;
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .hero {
+      min-height: 760px;
+      height: calc(100svh - 68px);
+      max-height: 940px;
+      margin-top: 68px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(34% 58% at 73% 41%, rgba(67, 139, 255, 0.42), transparent 72%),
+        radial-gradient(32% 54% at 91% 62%, rgba(124, 58, 237, 0.34), transparent 76%),
+        radial-gradient(22% 42% at 64% 72%, rgba(96, 165, 250, 0.24), transparent 75%);
+      filter: blur(7px);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.7;
+      background-image:
+        radial-gradient(circle, rgba(0, 0, 0, 0.1) 1.1px, transparent 1.25px),
+        radial-gradient(circle, rgba(31, 107, 255, 0.08) 0.8px, transparent 1px);
+      background-position: 6px 7px, 13px 17px;
+      background-size: 19px 19px, 37px 37px;
+      mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.72) 12%, transparent 37%, transparent 68%, rgba(0, 0, 0, 0.52) 88%, #000 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.72) 12%, transparent 37%, transparent 68%, rgba(0, 0, 0, 0.52) 88%, #000 100%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(var(--page), calc(100% - 96px));
+      height: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 54% 46%;
+      align-items: center;
+    }
+    .hero-copy { position: relative; z-index: 4; padding-bottom: 22px; }
+    .hero h1 {
+      margin: 42px 0 30px;
+      font-size: 104px;
+      line-height: 0.94;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .hero h1 span {
+      color: transparent;
+      -webkit-text-stroke: 3px var(--blue);
+    }
+    .hero-lead {
+      margin: 0;
+      color: rgba(0, 0, 0, 0.68);
+      font-size: 29px;
+      line-height: 1.5;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 12px; margin-top: 38px; }
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid #000;
+      border-radius: 6px;
+      padding: 10px 17px;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--blue); border-color: var(--blue); }
+    .button.secondary { color: #000; background: rgba(255, 255, 255, 0.78); }
+    .button.secondary:hover { color: #fff; background: #000; border-color: #000; }
+    .button.disabled {
+      border-color: rgba(0, 0, 0, 0.18);
+      color: rgba(0, 0, 0, 0.44);
+      background: rgba(255, 255, 255, 0.76);
+      cursor: default;
+      pointer-events: none;
+    }
+    .button .arrow { font-size: 17px; line-height: 1; }
+    .hero-stage { position: relative; height: 700px; }
+    .hero-glow {
+      position: absolute;
+      width: 650px;
+      height: 620px;
+      left: -42px;
+      top: 30px;
+      background:
+        radial-gradient(40% 42% at 45% 40%, rgba(98, 158, 255, 0.68), transparent 76%),
+        radial-gradient(40% 42% at 66% 62%, rgba(126, 74, 240, 0.55), transparent 78%),
+        radial-gradient(34% 36% at 30% 68%, rgba(42, 114, 240, 0.46), transparent 74%);
+      filter: blur(34px) saturate(1.05);
+    }
+    .plugin-window {
+      position: absolute;
+      width: 420px;
+      height: 610px;
+      right: 0;
+      top: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(6, 24, 57, 0.18);
+      border-radius: 8px;
+      background: #f8f9fb;
+      box-shadow: 0 28px 70px rgba(19, 47, 103, 0.2), 0 8px 22px rgba(0, 0, 0, 0.08);
+    }
+    .plugin-window img { width: 100%; height: auto; display: block; }
+    .window-label {
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      right: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 9px;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 10px;
+      font-weight: 700;
+      backdrop-filter: blur(12px);
+    }
+    .window-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .command-window {
+      position: absolute;
+      z-index: 5;
+      width: 680px;
+      right: 86px;
+      bottom: 48px;
+      overflow: hidden;
+      border: 1px solid rgba(31, 107, 255, 0.25);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 28px 72px rgba(20, 46, 94, 0.23), 0 0 0 5px rgba(255, 255, 255, 0.72);
+    }
+    .command-window img { width: 100%; display: block; }
+    .scroll-cue {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      bottom: 24px;
+      display: grid;
+      justify-items: center;
+      gap: 7px;
+      color: rgba(0, 0, 0, 0.45);
+      font-size: 10px;
+      font-weight: 700;
+      transform: translateX(-50%);
+    }
+    .scroll-cue::after { content: ""; width: 1px; height: 28px; background: #000; animation: cue 1.5s ease-in-out infinite; }
+
+    .download-band { background: #000; color: #fff; }
+    .download-band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.18;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.9px, transparent 1px);
+      background-size: 12px 12px;
+      pointer-events: none;
+    }
+    .download-band .section-inner { padding-top: 96px; padding-bottom: 96px; }
+    .download-band .section-head { margin-bottom: 48px; }
+    .download-band .section-lead { color: rgba(255, 255, 255, 0.63); }
+    .download-band .kicker::after { background: #fff; }
+    .download-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.65fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .release-main { padding: 42px 56px 44px 0; }
+    .release-aside { padding: 42px 0 44px 56px; border-left: 1px solid rgba(255, 255, 255, 0.25); }
+    .eyebrow { margin: 0 0 18px; color: rgba(255, 255, 255, 0.52); font-size: 12px; font-weight: 700; }
+    .release-title { margin: 0; font-size: 42px; line-height: 1.2; font-weight: 900; }
+    .release-copy { max-width: 690px; margin: 18px 0 30px; color: rgba(255, 255, 255, 0.66); font-size: 16px; line-height: 1.75; }
+    .pending-row { display: flex; align-items: center; gap: 14px; }
+    .pending-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12); }
+    .pending-row strong { font-size: 14px; }
+    .requirements { display: grid; gap: 17px; margin: 0; }
+    .requirements div { display: grid; grid-template-columns: 82px 1fr; gap: 16px; }
+    .requirements dt { color: rgba(255, 255, 255, 0.45); font-size: 12px; }
+    .requirements dd { margin: 0; font-size: 13px; line-height: 1.55; font-weight: 500; }
+    .requirements a {
+      color: #fff;
+      font-weight: 700;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    .requirements a:hover { text-decoration-thickness: 2px; }
+
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .install-step { min-width: 0; min-height: 286px; padding: 28px 30px 34px 0; }
+    .install-step + .install-step { border-left: 1px solid var(--line); padding-left: 30px; }
+    .step-num { display: block; margin-bottom: 50px; color: var(--blue); font-size: 13px; font-weight: 900; }
+    .install-step h3 { margin: 0 0 12px; font-size: 21px; line-height: 1.35; font-weight: 800; }
+    .install-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .install-step code { display: block; margin-top: 16px; color: rgba(0, 0, 0, 0.72); font-size: 12px; overflow-wrap: anywhere; }
+    .command-block {
+      position: relative;
+      margin-top: 38px;
+      border-left: 4px solid var(--blue);
+      padding: 22px 68px 22px 24px;
+      background: #000;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+    .copy-button {
+      position: absolute;
+      top: 50%;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 6px;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+    .copy-button::before,
+    .copy-button::after {
+      content: "";
+      position: absolute;
+      width: 11px;
+      height: 13px;
+      border: 1px solid currentColor;
+      border-radius: 2px;
+    }
+    .copy-button::before { left: 10px; top: 9px; opacity: 0.55; }
+    .copy-button::after { left: 14px; top: 13px; background: #000; }
+    .copy-button:hover { color: var(--blue); border-color: var(--blue); }
+    .copy-button.is-copied::before,
+    .copy-button.is-copied::after { display: none; }
+    .copy-button.is-copied { color: #fff; background: var(--blue); border-color: var(--blue); }
+    .copy-button.is-copied span::before { content: "✓"; font-size: 18px; }
+    .install-note {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .install-note strong { color: #000; font-weight: 800; }
+
+    .plugin-section::before,
+    .tutorial-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(36% 46% at 90% 20%, rgba(31, 107, 255, 0.16), transparent 75%),
+        radial-gradient(30% 42% at 95% 54%, rgba(124, 58, 237, 0.1), transparent 78%);
+    }
+    .plugin-layout {
+      display: grid;
+      grid-template-columns: minmax(360px, 0.84fr) minmax(0, 1.16fr);
+      gap: 90px;
+      align-items: center;
+    }
+    .plugin-visual {
+      position: relative;
+      min-height: 590px;
+      display: grid;
+      place-items: center;
+    }
+    .plugin-visual::before {
+      content: "";
+      position: absolute;
+      width: 540px;
+      height: 500px;
+      background:
+        radial-gradient(42% 44% at 44% 38%, rgba(70, 139, 255, 0.48), transparent 76%),
+        radial-gradient(38% 40% at 63% 58%, rgba(124, 58, 237, 0.38), transparent 78%);
+      filter: blur(34px);
+    }
+    .plugin-shot {
+      position: relative;
+      width: 340px;
+      height: 500px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.17);
+      border-radius: 8px;
+      background: #f5f6f8;
+      box-shadow: 0 28px 64px rgba(22, 48, 100, 0.18);
+    }
+    .plugin-shot img { width: 100%; display: block; }
+    .market-badge {
+      position: absolute;
+      right: 8%;
+      bottom: 52px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(12px);
+    }
+    .market-badge span { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; }
+    .numbered-list { border-top: 1px solid var(--line); }
+    .numbered-item {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+    .numbered-item b { color: var(--blue); font-size: 14px; font-weight: 900; }
+    .numbered-item h3 { margin: 0 0 7px; font-size: 19px; font-weight: 800; }
+    .numbered-item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .market-actions { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+    .market-hint { color: var(--muted); font-size: 12px; }
+
+    .tutorial-section .section-inner { padding-bottom: 90px; }
+    .tutorial-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(430px, 1.1fr);
+      gap: 86px;
+      align-items: start;
+    }
+    .tutorial-sticky { position: static; }
+    .tutorial-sticky h3 { margin: 0 0 16px; font-size: 30px; font-weight: 900; }
+    .tutorial-sticky p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .frame-rule {
+      margin-top: 30px;
+      border-left: 4px solid var(--blue);
+      padding: 20px 22px;
+      background: #fff;
+      box-shadow: 0 14px 38px rgba(25, 52, 103, 0.08);
+    }
+    .frame-rule small { display: block; margin-bottom: 10px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .frame-options { display: grid; gap: 10px; }
+    .frame-options div { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .frame-options b { width: 48px; color: var(--blue); font-size: 11px; font-weight: 800; }
+    .frame-options code { font-size: 12px; font-weight: 700; }
+    .frame-rule p { margin-top: 12px; font-size: 12px; line-height: 1.65; }
+    .check-list { counter-reset: notice-item; display: grid; gap: 22px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .check-list li {
+      counter-increment: notice-item;
+      position: relative;
+      padding-left: 40px;
+      color: rgba(0, 0, 0, 0.68);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .check-list li::before {
+      content: counter(notice-item, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: -2px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--blue);
+      border-radius: 50%;
+      color: var(--blue);
+      font-size: 9px;
+      font-weight: 900;
+    }
+    .check-list strong { color: #000; font-weight: 800; }
+    .check-list .frame-rule { margin-top: 14px; }
+    .resource-extraction-example {
+      width: min(100%, 420px);
+      margin: 14px 0 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #f4f6f8;
+    }
+    .resource-extraction-example img { width: 100%; display: block; }
+    .flow-list { margin-top: -32px; border-top: 1px solid var(--line); }
+    .flow-step {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 22px;
+      border-bottom: 1px solid var(--line);
+      padding: 30px 0;
+    }
+    .flow-index {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--blue);
+      border-radius: 50%;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .flow-step h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.72; }
+    .flow-step .command-block { margin-top: 18px; }
+    .flow-step .step-followup { margin-top: 20px; }
+    .flow-step .path-hint { margin-top: 10px; font-size: 12px; }
+    .multi-page-note {
+      border-left: 4px solid var(--blue);
+      padding: 24px 24px 24px 28px;
+      background: rgba(31, 107, 255, 0.045);
+    }
+    .tutorial-sticky .multi-page-note { margin-top: 28px; }
+    .multi-page-note strong { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 800; }
+    .multi-page-note p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .advanced { border-top: 1px solid var(--line); background: #fff; }
+    .advanced .section-inner { padding-top: 78px; padding-bottom: 90px; }
+    .advanced-head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 34px; }
+    .advanced-head h2 { margin: 0; font-size: 34px; font-weight: 900; }
+    .advanced-head p { max-width: 520px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .details-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary {
+      min-height: 78px;
+      display: grid;
+      grid-template-columns: 40px 1fr 30px;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      list-style: none;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary span:first-child { color: var(--blue); font-size: 12px; }
+    summary::after { content: "+"; font-size: 24px; font-weight: 300; text-align: right; }
+    details[open] summary::after { content: "−"; }
+    .details-body {
+      max-width: 960px;
+      padding: 0 70px 30px 58px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+    .details-body p { margin: 0 0 14px; }
+    .details-body strong { color: #000; font-weight: 800; }
+    .details-body code:not(.command-block code) {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 6px;
+      background: var(--soft);
+      color: #000;
+      font-size: 12px;
+    }
+    .details-body .command-block { margin: 18px 0; }
+
+    footer { position: relative; overflow: hidden; background: #000; color: #fff; }
+    footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.18;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.9px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    .footer-inner {
+      position: relative;
+      width: min(var(--page), calc(100% - 96px));
+      margin: 0 auto;
+      padding: 78px 0 38px;
+    }
+    .footer-top { display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: end; }
+    .footer-top h2 { margin: 0; font-size: 50px; line-height: 1.05; font-weight: 900; }
+    .footer-top h2 span { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+    .footer-top p { margin: 18px 0 0; color: rgba(255, 255, 255, 0.58); font-size: 14px; }
+    .footer-link { border-color: #fff; background: #fff; color: #000; }
+    .footer-link:hover { color: #fff; background: var(--blue); border-color: var(--blue); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      margin-top: 72px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 24px;
+      color: rgba(255, 255, 255, 0.46);
+      font-size: 11px;
+    }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes cue { 0%, 100% { transform: scaleY(0.35); transform-origin: top; opacity: 0.35; } 50% { transform: scaleY(1); opacity: 1; } }
+
+    @media (max-width: 1180px) {
+      .hero h1 { font-size: 78px; }
+      .hero-lead { font-size: 24px; }
+      .hero-stage { transform: scale(0.86); transform-origin: center right; }
+      .section-title { font-size: 50px; }
+      .install-step { padding-right: 20px; }
+      .install-step + .install-step { padding-left: 20px; }
+      .plugin-layout, .tutorial-flow { gap: 54px; }
+    }
+
+    @media (max-width: 900px) {
+      html { scroll-padding-top: 64px; }
+      .topbar { height: 64px; }
+      .topbar-inner { width: calc(100% - 36px); }
+      .top-status { display: none; }
+      .menu-button {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .menu-button span,
+      .menu-button::before,
+      .menu-button::after { content: ""; width: 20px; height: 2px; display: block; background: #000; transition: transform 0.2s ease, opacity 0.2s ease; }
+      .menu-button span { margin: 4px 0; }
+      .menu-button.is-open::before { transform: translateY(6px) rotate(45deg); }
+      .menu-button.is-open span { opacity: 0; }
+      .menu-button.is-open::after { transform: translateY(-6px) rotate(-45deg); }
+      .nav-links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 64px;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 18px 16px;
+        background: #fff;
+      }
+      .nav-links.is-open { display: grid; }
+      .nav-links a { padding: 12px 0; }
+      .nav-links a::after { display: none; }
+      .section-inner { width: calc(100% - 48px); padding: 88px 0; }
+      .section-head { grid-template-columns: 1fr; gap: 26px; margin-bottom: 44px; }
+      .section-title { font-size: 43px; }
+      .hero { height: auto; max-height: none; min-height: 0; margin-top: 64px; padding: 76px 0 58px; }
+      .hero-inner { width: calc(100% - 48px); height: auto; grid-template-columns: 1fr; }
+      .hero h1 { font-size: 70px; white-space: normal; }
+      .hero-stage { height: 620px; margin-top: 22px; transform: none; }
+      .plugin-window { right: 5%; }
+      .command-window { width: 76%; right: 19%; }
+      .scroll-cue { display: none; }
+      .download-grid { grid-template-columns: 1fr; }
+      .release-main { padding-right: 0; }
+      .release-aside { border-top: 1px solid rgba(255, 255, 255, 0.25); border-left: 0; padding-left: 0; }
+      .install-grid { grid-template-columns: 1fr 1fr; }
+      .install-step:nth-child(3) { border-left: 0; padding-left: 0; }
+      .plugin-layout, .tutorial-flow { grid-template-columns: 1fr; }
+      .plugin-layout { gap: 35px; }
+      .plugin-visual { order: 2; }
+      .tutorial-sticky { position: static; }
+      .flow-list { margin-top: 0; }
+      .advanced-head { display: block; }
+      .advanced-head p { margin-top: 14px; }
+    }
+
+    @media (max-width: 560px) {
+      .section-inner, .footer-inner { width: calc(100% - 32px); }
+      .hero-inner { width: auto; min-width: 0; margin-right: 16px; margin-left: 16px; }
+      .hero-copy, .hero-stage { width: 100%; min-width: 0; }
+      .section-inner { padding: 70px 0; }
+      .section-title { font-size: 36px; }
+      .section-lead { font-size: 15px; }
+      .hero { padding: 44px 0 32px; }
+      .hero h1 { margin-top: 32px; font-size: 42px; line-height: 1; }
+      .hero h1 span { -webkit-text-stroke-width: 2px; }
+      .hero-lead { font-size: 20px; }
+      .hero-actions { align-items: stretch; flex-direction: column; margin-top: 30px; }
+      .hero-stage { height: 300px; margin-top: 16px; }
+      .hero-glow { width: 360px; height: 330px; left: -46px; top: -8px; }
+      .plugin-window { width: 210px; height: 290px; right: 0; top: 0; }
+      .command-window { width: 90%; right: 10%; bottom: 10px; }
+      .download-band .section-inner { padding: 70px 0; }
+      .release-title { font-size: 32px; }
+      .release-main, .release-aside { padding-top: 32px; padding-bottom: 34px; }
+      .install-grid { grid-template-columns: 1fr; }
+      .install-step { min-height: 0; padding: 24px 0 30px; }
+      .install-step + .install-step { border-top: 1px solid var(--line); border-left: 0; padding-left: 0; }
+      .step-num { margin-bottom: 25px; }
+      .install-note { grid-template-columns: 1fr; gap: 14px; }
+      .plugin-visual { min-height: 470px; }
+      .plugin-shot { width: 260px; height: 382px; }
+      .market-badge { right: 0; bottom: 35px; }
+      .market-actions { align-items: stretch; flex-direction: column; }
+      .tutorial-flow { gap: 44px; }
+      .flow-step { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; }
+      .flow-index { width: 38px; height: 38px; }
+      .command-block { padding-left: 16px; font-size: 12px; }
+      .advanced-head h2 { font-size: 29px; }
+      summary { grid-template-columns: 30px 1fr 24px; gap: 12px; font-size: 16px; }
+      .details-body { padding-left: 42px; padding-right: 0; }
+      .footer-top { grid-template-columns: 1fr; align-items: start; }
+      .footer-top h2 { font-size: 40px; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; margin-top: 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="返回页面顶部">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>MasterGo2Code</span>
+      </a>
+      <nav class="nav-links" id="siteNav" aria-label="新手指引目录">
+        <a href="#download">下载</a>
+        <a href="#install">安装</a>
+        <a href="#plugin">插件</a>
+        <a href="#tutorial">使用教程</a>
+      </nav>
+      <div class="top-status"><i aria-hidden="true"></i><span>新手指引</span></div>
+      <button class="menu-button" id="menuButton" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section hero dot-surface" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">MASTERGO PLUGIN × CODEX SKILLS</p>
+          <h1 id="hero-title">MasterGo<span>2</span>Code</h1>
+          <p class="hero-lead">一句话，让 MasterGo 设计稿<br />变成可运行的网页。</p>
+          <div class="hero-actions">
+            <a class="button disabled" href="#download" aria-disabled="true">安装包整理中</a>
+            <a class="button secondary" href="#tutorial">查看使用教程 <span class="arrow" aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-stage" aria-label="MasterGo2Code Connector 与 Codex Skill 界面">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <figure class="plugin-window">
+            <span class="window-label"><i aria-hidden="true"></i>MASTERGO CONNECTOR</span>
+            <img src="./assets/connector-plugin-interface.png" alt="MasterGo2Code Connector 插件界面" />
+          </figure>
+          <figure class="command-window">
+            <img src="./assets/connector-codex-command.png" alt="Codex 中使用 MasterGo2Code Skill 的指令界面" />
+          </figure>
+        </div>
+      </div>
+      <span class="scroll-cue">向下浏览</span>
+    </section>
+
+    <section class="section download-band" id="download" aria-labelledby="download-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">01 · DOWNLOAD</p>
+            <h2 class="section-title" id="download-title">准备好电脑与应用，<br />安装包即将开放。</h2>
+          </div>
+          <p class="section-lead">安装包正在整理，云盘下载地址确认后会在这里开放。它负责安装 Connector Bridge 和三个 Codex 工作流 Skill，不包含 MasterGo 市场插件。</p>
+        </div>
+        <div class="download-grid reveal">
+          <div class="release-main">
+            <p class="eyebrow">MASTERGO2CODE RUNTIME</p>
+            <h3 class="release-title">稳定版安装包</h3>
+            <p class="release-copy">下载、解压，然后在 Codex 中调用安装 Skill。依赖、Skill 和 Bridge 都由 Codex 自动完成安装与验证。</p>
+            <div class="pending-row"><span class="pending-dot" aria-hidden="true"></span><strong>下载地址整理中</strong></div>
+          </div>
+          <aside class="release-aside" aria-label="安装前提">
+            <p class="eyebrow">安装前准备</p>
+            <dl class="requirements">
+              <div><dt>系统</dt><dd>macOS / Windows</dd></div>
+              <div><dt>Codex</dt><dd>安装并登录 Codex 桌面应用</dd></div>
+              <div><dt>MasterGo</dt><dd>安装并登录 MasterGo 桌面应用，完成 <a href="https://mastergo.com/help/ai-features/13-mcp-server-connect.html" target="_blank" rel="noopener noreferrer">MasterGo MCP 配置 ↗</a></dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dot-surface" id="install" aria-labelledby="install-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">02 · INSTALL WITH CODEX</p>
+            <h2 class="section-title" id="install-title">解压之后，<br />把安装交给 Codex。</h2>
+          </div>
+          <p class="section-lead">不需要手动安装依赖，也不需要配置端口。调用安装 Skill 后，Codex 会运行确定性的安装器，并报告最终验证结果。</p>
+        </div>
+        <div class="install-grid reveal">
+          <article class="install-step">
+            <span class="step-num">01</span>
+            <h3>下载并解压</h3>
+            <p>把完整安装包解压到本地目录，不要直接在 ZIP 压缩包中打开文件。</p>
+          </article>
+          <article class="install-step">
+            <span class="step-num">02</span>
+            <h3>交给 Codex</h3>
+            <p>在 Codex 新建任务，发送下方指令。</p>
+          </article>
+          <article class="install-step">
+            <span class="step-num">03</span>
+            <h3>等待验证完成</h3>
+            <p>看到 Bridge 地址和三个工作流 Skill 的安装结果后，再继续安装插件。</p>
+          </article>
+        </div>
+        <div class="command-block reveal">
+          <code>请使用 $install-mastergo2code，安装并验证 MasterGo2Code。</code>
+          <button class="copy-button" type="button" data-copy="请使用 $install-mastergo2code，安装并验证 MasterGo2Code。" aria-label="复制安装指令" title="复制安装指令"><span></span></button>
+        </div>
+        <div class="install-note reveal">
+          <span><strong>Codex 会自动完成：</strong>运行依赖、Connector Bridge、`mastergo2html`、`html2react` 与 `mastergo2code`。</span>
+          <span><strong>你不需要处理：</strong>`npm install`、本地端口选择或插件源码构建。Bridge 会自动使用 `127.0.0.1:12322–12331`。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section plugin-section dot-surface" id="plugin" aria-labelledby="plugin-title">
+      <div class="section-inner">
+        <div class="plugin-layout">
+          <div class="plugin-visual reveal">
+            <div class="plugin-shot"><img src="./assets/connector-plugin-interface.png" alt="MasterGo2Code Connector 插件界面" /></div>
+            <div class="market-badge">MasterGo 插件市场<span>搜索 MasterGo2Code Connector</span></div>
+          </div>
+          <div class="reveal">
+            <p class="kicker">03 · CONNECTOR PLUGIN</p>
+            <h2 class="section-title" id="plugin-title">插件从市场安装，<br />无需导入 manifest。</h2>
+            <p class="section-lead" style="margin: 28px 0 36px;">Connector 负责读取当前选中的 Frame、截图和静态资源，并通过本机 Bridge 交给 Codex。</p>
+            <div class="numbered-list">
+              <article class="numbered-item"><b>01</b><div><h3>打开插件市场</h3><p>在 MasterGo 中进入插件市场，搜索完整名称。</p></div></article>
+              <article class="numbered-item"><b>02</b><div><h3>安装 Connector</h3><p>核对名称与 Logo，安装 `MasterGo2Code Connector`。</p></div></article>
+              <article class="numbered-item"><b>03</b><div><h3>无需确认 Bridge</h3><p>运行 `mastergo2html` 或 `mastergo2code` 时，Skill 会自动检测 Bridge，并在未启动时自动连接。</p></div></article>
+            </div>
+            <div class="market-actions">
+              <span class="button disabled" aria-disabled="true">插件市场即将上线</span>
+              <span class="market-hint">上架后替换为插件详情页链接</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tutorial-section dot-surface" id="tutorial" aria-labelledby="tutorial-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">04 · FIRST GENERATION</p>
+            <h2 class="section-title" id="tutorial-title">选中完整 Frame，<br />一句话生成 HTML。</h2>
+          </div>
+        </div>
+
+        <div class="tutorial-flow">
+          <aside class="tutorial-sticky reveal">
+            <h3>使用前须知</h3>
+            <p>生成前，请先检查 Frame 命名和特殊图层的编组方式。</p>
+            <ol class="check-list">
+              <li>
+                <strong>生成响应式页面时，请同时选中桌面端和移动端 Frame。</strong>
+                <div class="frame-rule">
+                  <small>桌面端与移动端 FRAME 命名规则</small>
+                  <div class="frame-options">
+                    <div><b>桌面端</b><code>页面名</code><code>页面名-PC端</code><code>页面名-桌面端</code><code>页面名-电脑端</code></div>
+                    <div><b>移动端</b><code>页面名-移动端</code><code>页面名-手机端</code><code>页面名-H5端</code></div>
+                  </div>
+                  <p>示例：<code>首页-PC端</code> + <code>首页-移动端</code>，两端的“页面名”必须完全一致。</p>
+                </div>
+              </li>
+              <li>使用<strong>蒙版</strong>的图片，需要将蒙版效果图层和原图层放在同一<strong>编组</strong>中；由多条路径组成的 <strong>SVG</strong> 图标，也需要将所有路径整体<strong>编组</strong>。</li>
+              <li>
+                <strong>静态资源提取期间</strong>，请保持 MasterGo 设计稿和 MasterGo2Code Connector <strong>窗口处于打开状态</strong>。
+                <figure class="resource-extraction-example">
+                  <img src="./assets/connector-static-resource-extraction.png" alt="MasterGo2Code Connector 正在向 Codex 交付设计数据的静态资源提取界面" />
+                </figure>
+              </li>
+              <li>如果只有少量文字使用了电脑<strong>未安装字体</strong>，可以先在 MasterGo 中将这些文字“<strong>轮廓化</strong>”，然后重新生成。如果页面大量使用该字体，或需要保留字体效果，请将可用于网页的<strong>字体文件提供给 Codex</strong>，由 Codex 完成字体引入和替换。</li>
+            </ol>
+            <div class="multi-page-note" role="note" aria-label="多个页面建议">
+              <strong>多个页面建议</strong>
+              <p><code>$mastergo2code</code> 支持多个设计稿直接生成 React 项目。页面越多，耗时越长；建议少量、分批生成，逐页调整后再使用 <code>$html2react</code> 合成项目。</p>
+            </div>
+          </aside>
+
+          <div class="flow-list reveal">
+            <article class="flow-step">
+              <span class="flow-index">01</span>
+              <div><h3>选择页面并打开 Connector</h3><p>在 MasterGo 中选择完整页面 Frame，打开 Connector，并确认当前选区没有孤立移动端、重复名称或尺寸错误。</p></div>
+            </article>
+            <article class="flow-step">
+              <span class="flow-index">02</span>
+              <div>
+                <h3>在 Codex 发送指令</h3>
+                <p>新建 Codex 任务，调用 MasterGo2HTML Skill。插件会收到请求并开始交付设计数据。</p>
+                <div class="command-block">
+                  <code>使用 $mastergo2html，将当前选中的 Frame 生成 HTML，并提供预览。</code>
+                  <button class="copy-button" type="button" data-copy="使用 $mastergo2html，将当前选中的 Frame 生成 HTML，并提供预览。" aria-label="复制生成指令" title="复制生成指令"><span></span></button>
+                </div>
+              </div>
+            </article>
+            <article class="flow-step">
+              <span class="flow-index">03</span>
+              <div><h3>交付并验收页面</h3><p>静态资源提取期间，请保持 MasterGo 和 Connector 窗口打开。设计数据交付完成后，即可关闭 Connector，下次生成时再重新打开。随后预览 HTML，并让 Codex 调整至符合预期。</p></div>
+            </article>
+            <article class="flow-step">
+              <span class="flow-index">04</span>
+              <div>
+                <h3>生成符合工程规范的 React 项目</h3>
+                <p>页面验收通过后，指定同一文件夹收录每个页面：</p>
+                <div class="command-block">
+                  <code>请将该页面的 HTML output 目录和 frame-screenshot.png 收录到 <strong>&lt;你指定的文件夹路径&gt;</strong>。</code>
+                  <button class="copy-button" type="button" data-copy="请将该页面的 HTML output 目录和 frame-screenshot.png 收录到 &lt;你指定的文件夹路径&gt;。" aria-label="复制页面收录指令" title="复制页面收录指令"><span></span></button>
+                </div>
+                <p class="path-hint">发送前，请将 &lt;你指定的文件夹路径&gt; 替换为真实路径。</p>
+                <p class="step-followup">所有页面收录完成后，新建 Codex 会话并发送：</p>
+                <div class="command-block">
+                  <code>使用 $html2react，将 <strong>&lt;你指定的文件夹路径&gt;</strong> 中的所有页面合成为符合工程规范的 Next.js React 项目。</code>
+                  <button class="copy-button" type="button" data-copy="使用 $html2react，将 &lt;你指定的文件夹路径&gt; 中的所有页面合成为符合工程规范的 Next.js React 项目。" aria-label="复制 React 项目生成指令" title="复制 React 项目生成指令"><span></span></button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="advanced" aria-labelledby="advanced-title">
+      <div class="section-inner">
+        <div class="advanced-head reveal">
+          <h2 id="advanced-title">常见异常处理</h2>
+          <p>遇到问题时，找到对应现象并按提示操作。大多数情况无需重新安装，也不需要从头开始。</p>
+        </div>
+        <div class="details-list reveal">
+          <details>
+            <summary><span>01</span><span>图标或 Logo 显示为黑色块</span></summary>
+            <div class="details-body">
+              <p>在 MasterGo 中将图标或 Logo 的全部图层编组，然后重新生成。</p>
+              <p>如果仍未恢复，请将图标导出为 PNG，并替换原图层后重新生成。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>02</span><span>页面出现错位或重叠</span></summary>
+            <div class="details-body">
+              <p>如果只有局部不准确，请直接告诉 Codex 具体位置，例如：</p>
+              <div class="command-block">
+                <code>顶部标题与按钮发生重叠，请参照设计稿调整。</code>
+                <button class="copy-button" type="button" data-copy="顶部标题与按钮发生重叠，请参照设计稿调整。" aria-label="复制调整说明" title="复制调整说明"><span></span></button>
+              </div>
+              <p>如果整体效果与设计稿差异较大，可以让 Codex 重新生成，或明确要求使用备用方案重新生成。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>03</span><span>字体或文字换行不一致</span></summary>
+            <div class="details-body">
+              <p>如果设计稿使用了当前电脑未安装的字体，可以选择以下方式处理：</p>
+              <p><strong>只有少量文字受到影响：</strong>在 MasterGo 中将这些文字“轮廓化”，然后重新生成。</p>
+              <p><strong>需要保留字体效果：</strong>将可用于网页的字体文件提供给 Codex，让 Codex 完成字体引入和替换。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>04</span><span>阴影、渐变或模糊效果不一致</span></summary>
+            <div class="details-body">
+              <p>截取异常区域并发送给 Codex，同时说明：</p>
+              <div class="command-block">
+                <code>请参照设计稿调整这个区域的视觉效果。</code>
+                <button class="copy-button" type="button" data-copy="请参照设计稿调整这个区域的视觉效果。" aria-label="复制调整说明" title="复制调整说明"><span></span></button>
+              </div>
+              <p>如果该区域必须与设计稿完全一致，可以在 MasterGo 中将其导出为图片，替换原图层后重新生成。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>05</span><span>移动端页面效果不正确</span></summary>
+            <div class="details-body">
+              <p>确认桌面端和移动端 Frame 已同时选中，两端的页面名完全一致，并符合上方的响应式 Frame 命名规则。</p>
+              <p>重新选中两个 Frame，确认 MasterGo2Code Connector 已将它们识别为同一个页面，然后重新生成。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>06</span><span>Connector 提示“当前选区无效”</span></summary>
+            <div class="details-body">
+              <p>请重新选择完整的页面 Frame。</p>
+              <p>不要只选择文字、按钮、图片等单个图层，也不要只选择名称带有“移动端”的 Frame。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>07</span><span>Connector 一直显示“等待 Codex Bridge”</span></summary>
+            <div class="details-body">
+              <p>回到 Codex，发送：</p>
+              <div class="command-block">
+                <code>请检查并修复 MasterGo2Code 的连接。</code>
+                <button class="copy-button" type="button" data-copy="请检查并修复 MasterGo2Code 的连接。" aria-label="复制修复指令" title="复制修复指令"><span></span></button>
+              </div>
+              <p>修复完成后，返回 MasterGo2Code Connector，确认页面已显示“Codex Bridge 已连接”。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>08</span><span>一直显示“正在交付设计数据”</span></summary>
+            <div class="details-body">
+              <p>保持 MasterGo 和 Connector 打开，不要关闭插件或切换设计文件。</p>
+              <p>如果长时间没有完成，请减少选中的页面数量，并重新发起生成任务。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>09</span><span>生成时间较长或任务被中断</span></summary>
+            <div class="details-body">
+              <p>不要重新创建任务。请在当前 Codex 任务中发送：</p>
+              <div class="command-block">
+                <code>请检查当前生成状态，并继续完成任务。</code>
+                <button class="copy-button" type="button" data-copy="请检查当前生成状态，并继续完成任务。" aria-label="复制继续任务指令" title="复制继续任务指令"><span></span></button>
+              </div>
+              <p>如果一次选择了较多页面，建议减少页面数量，分批生成。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <h2>准备好之后，<br /><span>从一个 Frame 开始。</span></h2>
+          <p>完整说明与后续更新以飞书教程为准。</p>
+        </div>
+        <a class="button footer-link" href="https://cvte.feishu.cn/wiki/Zv0swJFPiia2u6kAvcMcnLzJn7g" target="_blank" rel="noopener noreferrer">查看完整飞书教程 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom">
+        <span>MasterGo2Code · MasterGo Plugin × Codex Skills</span>
+        <span>安装包与插件市场链接待补充</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton')
+    const siteNav = document.getElementById('siteNav')
+    const navLinks = [...siteNav.querySelectorAll('a')]
+
+    menuButton.addEventListener('click', () => {
+      const open = !siteNav.classList.contains('is-open')
+      siteNav.classList.toggle('is-open', open)
+      menuButton.classList.toggle('is-open', open)
+      menuButton.setAttribute('aria-expanded', String(open))
+      menuButton.setAttribute('aria-label', open ? '关闭目录' : '打开目录')
+    })
+
+    navLinks.forEach((link) => link.addEventListener('click', () => {
+      siteNav.classList.remove('is-open')
+      menuButton.classList.remove('is-open')
+      menuButton.setAttribute('aria-expanded', 'false')
+      menuButton.setAttribute('aria-label', '打开目录')
+    }))
+
+    const copyText = async (text) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text)
+        return
+      }
+      const textarea = document.createElement('textarea')
+      textarea.value = text
+      textarea.style.position = 'fixed'
+      textarea.style.opacity = '0'
+      document.body.appendChild(textarea)
+      textarea.select()
+      document.execCommand('copy')
+      textarea.remove()
+    }
+
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          await copyText(button.dataset.copy)
+          button.classList.add('is-copied')
+          button.setAttribute('aria-label', '已复制')
+          window.setTimeout(() => {
+            button.classList.remove('is-copied')
+            button.setAttribute('aria-label', button.title)
+          }, 1600)
+        } catch {
+          button.setAttribute('aria-label', '复制失败，请手动选择文本')
+        }
+      })
+    })
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          revealObserver.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12 })
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element))
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        navLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`))
+      })
+    }, { rootMargin: '-35% 0px -55% 0px' })
+    document.querySelectorAll('section[id]').forEach((section) => sectionObserver.observe(section))
+  </script>
+</body>
+</html>
