@@ -274,7 +274,14 @@
       cursor: default;
       pointer-events: none;
     }
-    .button .arrow { font-size: 17px; line-height: 1; }
+    /* Keep button icons scoped to this page: generic `.arrow` styles injected by
+       browser extensions or host pages can otherwise detach these from buttons. */
+    .button .button-icon {
+      display: inline-block;
+      flex: 0 0 auto;
+      font-size: 17px;
+      line-height: 1;
+    }
     .hero-stage { position: relative; height: 700px; }
     .hero-glow {
       position: absolute;
@@ -842,8 +849,8 @@
           <h1 id="hero-title">MasterGo<span>2</span>Code</h1>
           <p class="hero-lead">一句话，让 MasterGo 设计稿<br />变成可运行的网页。</p>
           <div class="hero-actions">
-            <a class="button" href="https://github.com/SXXian0504/MasterGo2Code/releases/download/v1.0.0/mastergo2code-skills-v1.0.0.zip">下载安装包 <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#tutorial">查看使用教程 <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="button" href="https://github.com/SXXian0504/MasterGo2Code/releases/download/v1.0.0/mastergo2code-skills-v1.0.0.zip">下载安装包 <span class="button-icon" aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#tutorial">查看使用教程 <span class="button-icon" aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="hero-stage" aria-label="MasterGo2Code Connector 与 Codex Skill 界面">
@@ -875,7 +882,7 @@
             <h3 class="release-title">稳定版 v1.0.0</h3>
             <p class="release-copy">下载、解压，然后在 Codex 中调用安装 Skill。依赖、Skill 和 Bridge 都由 Codex 自动完成安装与验证。</p>
             <div class="release-actions">
-              <a class="button" href="https://github.com/SXXian0504/MasterGo2Code/releases/download/v1.0.0/mastergo2code-skills-v1.0.0.zip">下载 ZIP <span class="arrow" aria-hidden="true">↓</span></a>
+              <a class="button" href="https://github.com/SXXian0504/MasterGo2Code/releases/download/v1.0.0/mastergo2code-skills-v1.0.0.zip">下载 ZIP <span class="button-icon" aria-hidden="true">↓</span></a>
               <span class="release-meta">117 MB · GitHub Release</span>
             </div>
             <code class="release-hash">SHA-256 · 2082959d6c0586bfc776ea88af8d4ad95ad04a05a449370662b18df11e96ef6a</code>
@@ -946,7 +953,7 @@
               <article class="numbered-item"><b>03</b><div><h3>无需确认 Bridge</h3><p>运行 `mastergo2html` 或 `mastergo2code` 时，Skill 会自动检测 Bridge，并在未启动时自动连接。</p></div></article>
             </div>
             <div class="market-actions">
-              <a class="button" href="https://mastergo.com/community/plugin/199163459917277" target="_blank" rel="noopener noreferrer">前往插件广场 <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="button" href="https://mastergo.com/community/plugin/199163459917277" target="_blank" rel="noopener noreferrer">前往插件广场 <span class="button-icon" aria-hidden="true">↗</span></a>
               <span class="market-hint">MasterGo2Code Connector 已正式发布</span>
             </div>
           </div>
